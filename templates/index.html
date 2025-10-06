@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tic Tac Toe</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>Tic Tac Toe</h1>
+  <div class="board" id="board">
+    {% for i in range(9) %}
+    <div class="cell" onclick="makeMove({{ i }})" id="cell{{ i }}"></div>
+    {% endfor %}
+  </div>
+  <h2 id="status"></h2>
+  <button onclick="resetGame()">Reset</button>
+
+  <script>
+    async function makeMove(index) {
+      const res = await fetch('/move', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({index})
+      });
+      const data = await res.json();
+      updateBoard(data);
+    }
+
+    async function resetGame() {
+      await fetch('/reset', {method: 'POST'});
+      document.getElementById('status').innerText = "";
+      for (let i = 0; i < 9; i++) {
+        document.getElementById('cell' + i).innerText = '';
+      }
+    }
+
+    function updateBoard(data) {
+      data.board.forEach((val, i) => {
+        document.getElementById('cell' + i).innerText = val;
+      });
+      if (data.winner) {
+        document.getElementById('status').innerText =
+          data.winner === 'Draw' ? "It's a Draw!" : data.winner + " Wins!";
+      }
+    }
+  </script>
+</body>
+</html>
