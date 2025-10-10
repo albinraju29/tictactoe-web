@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <h1>let's play Tic Tac Toe Game</h1>
+  <h1>Tic Tac Toe Game</h1>
   <div class="board" id="board">
     {% for i in range(9) %}
     <div class="cell" onclick="makeMove({{ i }})" id="cell{{ i }}"></div>
